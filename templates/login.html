@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login - Forecasting Dashboard</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/login.css') }}">
+</head>
+<body class="login-page">
+    <!-- Power grid overlay with animated elements -->
+    <div class="power-grid-overlay"></div>
+    
+    <!-- Animated data points -->
+    <div class="data-point" style="top: 20%; left: 30%;"></div>
+    <div class="data-point" style="top: 40%; left: 70%;"></div>
+    <div class="data-point" style="top: 70%; left: 20%;"></div>
+    <div class="data-point" style="top: 60%; left: 50%;"></div>
+    <div class="data-point" style="top: 30%; left: 80%;"></div>
+    
+    <!-- Animated data lines -->
+    <div class="data-line" style="top: 25%; width: 100%;"></div>
+    <div class="data-line" style="top: 45%; width: 100%; animation-delay: 2s;"></div>
+    <div class="data-line" style="top: 65%; width: 100%; animation-delay: 4s;"></div>
+    
+    <div class="login-container">
+        <div class="login-header">
+            <i class="fas fa-bolt fa-3x text-warning mb-3"></i>
+            <h2>Power Forecasting Dashboard</h2>
+        </div>
+        <form method="POST" class="login-form">
+            {% if error %}
+                <p class="error-message"><i class="fas fa-exclamation-circle"></i> {{ error }}</p>
+            {% endif %}
+            <div class="form-group">
+                <label for="username">Username</label>
+                <div class="input-wrapper">
+                    <i class="fas fa-user input-icon"></i>
+                    <input type="text" id="username" name="username" placeholder="Enter your username" required>
+                </div>
+            </div>
+            <div class="form-group">
+                <label for="password">Password</label>
+                <div class="input-wrapper password-wrapper">
+                    <i class="fas fa-lock input-icon"></i>
+                    <input type="password" id="password" name="password" placeholder="Enter your password" required>
+                    <button type="button" class="password-toggle" aria-label="Toggle password visibility">
+                        <i class="fas fa-eye"></i>
+                    </button>
+                </div>
+            </div>
+            <button type="submit" class="submit-btn">
+                <i class="fas fa-sign-in-alt"></i> Login
+            </button>
+        </form>
+        <div class="login-footer">
+            <p>Electricity Price Forecasting System</p>
+            <p>&copy; 2025 Power Trading Analytics. All rights reserved.</p>
+        </div>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const passwordToggle = document.querySelector('.password-toggle');
+            const passwordInput = document.getElementById('password');
+            
+            passwordToggle.addEventListener('click', function() {
+                // Toggle password visibility
+                const type = passwordInput.getAttribute('type') === 'password' ? 'text' : 'password';
+                passwordInput.setAttribute('type', type);
+                
+                // Toggle icon
+                const icon = this.querySelector('i');
+                icon.classList.toggle('fa-eye');
+                icon.classList.toggle('fa-eye-slash');
+            });
+            
+            // Create random data points for the background
+            function createRandomDataPoints(count) {
+                const container = document.querySelector('.power-grid-overlay');
+                for (let i = 0; i < count; i++) {
+                    const point = document.createElement('div');
+                    point.className = 'data-point';
+                    point.style.top = `${Math.random() * 100}%`;
+                    point.style.left = `${Math.random() * 100}%`;
+                    point.style.animationDelay = `${Math.random() * 5}s`;
+                    container.appendChild(point);
+                }
+            }
+            
+            // Add some random data points
+            createRandomDataPoints(15);
+        });
+    </script>
+</body>
+</html>

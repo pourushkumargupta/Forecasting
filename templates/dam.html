@@ -1,0 +1,134 @@
+{% extends "base.html" %}
+
+{% block title %}DAM - Power Trading Analytics{% endblock %}
+
+{% block content %}
+<div class="main-wrapper">
+    <!-- Header (same as dashboard) -->
+    <header class="navbar navbar-expand-lg navbar-light bg-white fixed-top">
+        <div class="container-fluid">
+            <a class="navbar-brand d-flex align-items-center gap-2" href="{{ url_for('dam_old_page') }}">
+                <i class="fas fa-bolt text-warning"></i>
+                Power Trading Analytics
+            </a>
+            
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav me-auto">
+                    <li class="nav-item">
+                        <a class="nav-link active" href="{{ url_for('dam_old_page') }}">
+                            <i class="fas fa-calendar-day"></i> DAM
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="{{ url_for('rtm_page') }}">
+                            <i class="fas fa-clock"></i> RTM
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="{{ url_for('forecast_page') }}">
+                            <i class="fas fa-chart-line"></i> Forecast
+                        </a>
+                    </li>
+                </ul>
+                
+                <ul class="navbar-nav">
+                    <li class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown">
+                            <i class="fas fa-user"></i> Admin
+                        </a>
+                        <ul class="dropdown-menu">
+                            <li><a class="dropdown-item" href="{{ url_for('logout') }}">
+                                <i class="fas fa-sign-out-alt"></i> Logout
+                            </a></li>
+                        </ul>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <div class="container-fluid">
+            <div class="row mb-4">
+                <div class="col-12">
+                    <h1 class="page-title">
+                        <i class="fas fa-sun"></i>
+                        Day Ahead Market (DAM)
+                        <small class="text-muted">Next Day Power Market Analysis</small>
+                    </h1>
+                </div>
+            </div>
+
+            <!-- DAM KPIs -->
+            <div class="row mb-4" id="dam-kpi-cards">
+                <!-- DAM KPI cards will be populated by JavaScript -->
+            </div>
+
+            <!-- Forecast Section -->
+            <div class="row mb-4">
+                <div class="col-12">
+                    <div class="card chart-card">
+                        <div class="card-header">
+                            <h5 class="card-title">
+                                <i class="fas fa-crystal-ball"></i>
+                                MCP Forecast vs Actual
+                            </h5>
+                            <div class="card-controls">
+                                <span class="badge bg-info me-2" id="forecastAccuracy">MAPE: --</span>
+                                <button class="btn btn-sm btn-outline-primary" id="refreshForecast">
+                                    <i class="fas fa-sync-alt"></i> Refresh
+                                </button>
+                            </div>
+                        </div>
+                        <div class="card-body">
+                            <div id="forecastChart" class="chart-container"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Segment Analysis -->
+            <div class="row mb-4">
+                <div class="col-lg-12">
+                    <div class="card">
+                        <div class="card-header">
+                            <h5 class="card-title">
+                                <i class="fas fa-clock"></i>
+                                Time Segment Stats
+                            </h5>
+                        </div>
+                        <div class="card-body">
+                            <div id="damSegments" class="segment-stats">
+                                <!-- Segment data will be populated here -->
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container-fluid">
+            <div class="row">
+                <div class="col-md-6">
+                    <p>&copy; 2025 Power Trading Analytics. All rights reserved.</p>
+                </div>
+                <div class="col-md-6 text-end">
+                    <p>Last updated: <span id="lastUpdate"></span></p>
+                </div>
+            </div>
+        </div>
+    </footer>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script src="{{ url_for('static', filename='js/dam.js') }}"></script>
+{% endblock %}

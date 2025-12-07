@@ -1,0 +1,134 @@
+{% extends "base.html" %}
+
+{% block title %}Forecast - Power Trading Analytics{% endblock %}
+
+{% block content %}
+<div class="main-wrapper">
+    <!-- Header -->
+    <header class="navbar navbar-expand-lg navbar-light bg-white fixed-top">
+        <div class="container-fluid">
+            <a class="navbar-brand d-flex align-items-center gap-2" href="{{ url_for('dam_old_page') }}">
+                <i class="fas fa-bolt text-warning"></i>
+                Power Trading Analytics
+            </a>
+            
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav me-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="{{ url_for('dam_old_page') }}">
+                            <i class="fas fa-calendar-day"></i> DAM
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="{{ url_for('rtm_page') }}">
+                            <i class="fas fa-clock"></i> RTM
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link active" href="{{ url_for('forecast_page') }}">
+                            <i class="fas fa-chart-line"></i> Forecast
+                        </a>
+                    </li>
+                </ul>
+                
+                <ul class="navbar-nav align-items-center">
+                    <li class="nav-item">
+                        <div class="theme-toggle" id="themeToggle" title="Toggle theme">
+                            <i class="fas fa-sun sun-icon"></i>
+                            <i class="fas fa-moon moon-icon"></i>
+                        </div>
+                    </li>
+                    <li class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown">
+                            <i class="fas fa-user"></i> Admin
+                        </a>
+                        <ul class="dropdown-menu">
+                            <li><a class="dropdown-item" href="{{ url_for('logout') }}">
+                                <i class="fas fa-sign-out-alt"></i> Logout
+                            </a></li>
+                        </ul>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <div class="container-fluid">
+            <div class="row mb-4">
+                <div class="col-12">
+                    <h1 class="page-title">
+                        <i class="fas fa-chart-line"></i>
+                        Market Clearing Price Forecast
+                        <small class="text-muted">DAM & RTM Price Predictions</small>
+                    </h1>
+                </div>
+            </div>
+
+            <!-- Forecast Header -->
+            <div class="row mb-4">
+                <div class="col-12">
+                    <div class="alert alert-info">
+                        <i class="fas fa-info-circle"></i>
+                        <strong>Short-term Forecast:</strong> Real-time predictions for the next 24-48 hours using advanced machine learning models with historical data analysis.
+                    </div>
+                </div>
+            </div>
+
+                    <!-- DAM Forecast -->
+                    <div class="row mb-4">
+                        <div class="col-12">
+                            <div class="card chart-card">
+                                <div class="card-header">
+                                    <h5 class="card-title">
+                                        <i class="fas fa-calendar-day"></i>
+                                        DAM Market Clearing Price Forecast
+                                    </h5>
+                                    <div class="card-controls">
+                                        <span class="badge bg-primary me-2" id="damForecastMapeDisplay">MAPE: --</span>
+                                        <button class="btn btn-sm btn-outline-primary" id="refreshDAMForecast">
+                                            <i class="fas fa-sync-alt"></i> Refresh
+                                        </button>
+                                    </div>
+                                </div>
+                                <div class="card-body">
+                                    <div id="damForecastChart" class="chart-container"></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- RTM Forecast -->
+                    <div class="row mb-4">
+                        <div class="col-12">
+                            <div class="card chart-card">
+                                <div class="card-header">
+                                    <h5 class="card-title">
+                                        <i class="fas fa-clock"></i>
+                                        RTM Market Clearing Price Forecast
+                                    </h5>
+                                    <div class="card-controls">
+                                        <span class="badge bg-warning me-2" id="rtmForecastMapeDisplay">MAPE: --</span>
+                                        <button class="btn btn-sm btn-outline-warning" id="refreshRTMForecast">
+                                            <i class="fas fa-sync-alt"></i> Refresh
+                                        </button>
+                                    </div>
+                                </div>
+                                <div class="card-body">
+                                    <div id="rtmForecastChart" class="chart-container"></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+        </div>
+    </main>
+</div>
+
+<!-- JavaScript -->
+<script src="{{ url_for('static', filename='js/forecast.js') }}"></script>
+{% endblock %}
